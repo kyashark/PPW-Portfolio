@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shakya Ilukwaththage — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --black: #111111;
+    --white: #ffffff;
+    --bg:    #f8f8f8;
+    --navy:  #0d1117;
+    --border: 2.5px solid #111;
+    --radius: 16px;
+    --shadow: 4px 4px 0 #111;
+
+    /* label colors */
+    --lime:   #4ade80;
+    --lavender: #c084fc;
+    --pink:   #f472b6;
+    --sky:    #7dd3fc;
+    --purple: #a78bfa;
+    --yellow: #bef264;
+    --mint:   #6ee7b7;
+    --orange: #fdba74;
+    --coral:  #fca5a5;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ─────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 2px solid #eee;
+    padding: 0 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    gap: 48px;
+  }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+
+  .nav-links a {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--black);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: #555; }
+
+  /* ── HERO ─────────────────────────────── */
+  #hero {
+    border: var(--border);
+    border-radius: var(--radius);
+    margin: 24px 48px;
+    padding: 56px 40px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: #555;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ── GRID WRAPPER ────────────────────── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 20px;
+    margin: 0 48px 20px;
+  }
+
+  .full-width { grid-column: 1 / -1; }
+
+  /* ── CARD ─────────────────────────────── */
+  .card {
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    background: var(--white);
+  }
+
+  .card-dark {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+.project{
+  color:#47d29a;
+}
+
+  /* ── LABEL BADGE ──────────────────────── */
+  .label {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  .label-lime     { background: var(--lime); color: var(--black); }
+  .label-lavender { background: var(--lavender); color: var(--black); }
+  .label-pink     { background: var(--pink); color: var(--black); }
+  .label-sky      { background: var(--sky); color: var(--black); }
+  .label-purple   { background: var(--purple); color: var(--black); }
+  .label-yellow   { background: var(--yellow); color: var(--black); }
+  .label-mint     { background: var(--mint); color: var(--black); }
+  .label-orange   { background: var(--orange); color: var(--black); }
+  .label-coral    { background: var(--coral); color: var(--black); }
+
+  /* ── BUTTON ───────────────────────────── */
+  .btn-dark {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    background: var(--black);
+    color: var(--white);
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: opacity 0.15s;
+    margin-top: 16px;
+  }
+
+  .btn-dark:hover { opacity: 0.8; }
+
+  .btn-outline {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: border-color 0.15s;
+    margin-right: 8px;
+    margin-top: 20px;
+  }
+
+  .btn-outline:hover { border-color: rgba(255,255,255,0.8); }
+
+  /* ── ABOUT ME (dark card) ─────────────── */
+  .about-card p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 20px;
+  }
+
+  .social-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .social-btn:hover { background: rgba(255,255,255,0.2); }
+
+  /* ── CTA CARD (lime green) ────────────── */
+  .cta-card {
+    background: #97e342;
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    min-height: 200px;
+  }
+
+  .cta-arrow {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .cta-card h3 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-top: auto;
+  }
+
+  /* ── TIMELINE (Progress Bar style) ───── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--black) 60%, #ccc 60%);
+    border-radius: 2px;
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .tl-item:last-child { margin-bottom: 0; }
+
+  .tl-dot {
+    position: absolute;
+    left: -32px;
+    top: 4px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--black);
+  }
+
+  .tl-dot.active { background: var(--black); }
+
+  .tl-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+
+  .tl-sub { font-size: 15px; color: #444; line-height: 1.6; }
+
+  .tl-sub .hl { font-weight: 600; }
+  .tl-sub .hl.php   { color: #7c3aed; }
+  .tl-sub .hl.sql   { color: #f59e0b; }
+  .tl-sub .hl.react { color: #38bdf8; }
+  .tl-sub .hl.node  { color: #22c55e; }
+  .tl-sub .hl.py    { color: #3b82f6; }
+  .tl-sub .hl.ai    { color: #ec4899; }
+
+  /* ── SECTION TITLE ────────────────────── */
+  .section-heading {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 700;
+    text-align: center;
+    margin: 40px 48px 20px;
+    line-height: 1.4;
+  }
+
+  /* ── TWO COL GRID ─────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 0 48px 20px;
+  }
+
+  /* ── JOURNAL ENTRY ────────────────────── */
+  .journal-card { display: flex; flex-direction: column; gap: 16px; }
+
+  .journal-field {}
+
+  .journal-field-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: #888;
+    margin-bottom: 6px;
+    letter-spacing: 0.08em;
+  }
+
+  .journal-field-text { font-size: 15px; color: #333; line-height: 1.65; }
+
+  /* ── SKILL TAGS ───────────────────────── */
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .skill-tag {
+    font-size: 13px;
+    font-weight: 500;
+    background: #f3f4f6;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    padding: 4px 12px;
+    color: #333;
+  }
+
+  /* ── XP BAR ───────────────────────────── */
+  .xp-row { margin-bottom: 14px; }
+
+  .xp-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .xp-pct { font-size: 13px; color: #888; }
+
+  .xp-track {
+    height: 10px;
+    background: #eee;
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1.5px solid #ddd;
+  }
+
+  .xp-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 1s ease;
+  }
+
+  /* ── PROJECT CARD ─────────────────────── */
+  .project-card { display: flex; flex-direction: column; }
+
+  .project-card h3 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .project-card p { font-size: 15px; color: #444; flex: 1; }
+
+  .project-stack { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+  .stack-tag {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    background: var(--black);
+    color: var(--white);
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── CV SECTION ───────────────────────── */
+  .cv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5px solid #eee;
+    padding: 14px 0;
+    gap: 16px;
+  }
+
+  .cv-row:last-child { border-bottom: none; }
+
+  .cv-role { font-weight: 600; font-size: 16px; }
+  .cv-org  { font-size: 14px; color: #666; margin-top: 2px; }
+  .cv-date { font-size: 13px; color: #999; white-space: nowrap; }
+
+  /* ── CERT CARD ────────────────────────── */
+  .cert-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .cert-badge {
+    width: 80px; height: 80px;
+    background: #f9a825;
+    border: var(--border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+    box-shadow: 3px 3px 0 #111;
+  }
+
+  .cert-info h3 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .cert-info p { font-size: 15px; color: #444; margin-bottom: 12px; line-height: 1.65; }
+
+  .cert-meta { display: flex; gap: 20px; flex-wrap: wrap; }
+
+  .cert-meta-item { font-size: 13px; color: #666; }
+  .cert-meta-item strong { color: var(--black); font-weight: 600; }
+
+  /* ── FOOTER ───────────────────────────── */
+  footer {
+    border-top: 2px solid #eee;
+    margin: 40px 48px 0;
+    padding: 32px 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-name {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+  }
+
+  .footer-sub { font-size: 14px; color: #888; margin-top: 6px; }
+
+  .footer-links { display: flex; gap: 16px; }
+
+  .footer-links a {
+    font-size: 13px;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .footer-links a:hover { color: var(--black); }
+
+  /* ── RESPONSIVE ───────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; gap: 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 7px; }
+    #hero { margin: 16px 20px; padding: 40px 24px; }
+    .main-grid { grid-template-columns: 1fr; margin: 0 20px 16px; }
+    .two-col { grid-template-columns: 1fr; margin: 0 20px 16px; }
+    .section-heading { margin: 32px 20px 16px; }
+    footer { margin: 32px 20px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#journal">Journal</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#cert">Certificate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="intro">
+<section id="hero">
+  <h1 class="hero-title">Welcome to my Portfolio</h1>
+  <p class="hero-sub">IT4070 — Preparation for Professional World · Explore my academic journey, skills, and projects</p>
+</section>
+</div>
+
+<!-- ROW 1: About Me + Skill XP + CTA -->
+<div class="main-grid" style="margin-top:20px;">
+
+  <!-- About Me (dark card) -->
+  <div class="card card-dark about-card" style="grid-row: span 2;">
+    <span class="label label-lime">About Me</span>
+    <p>I'm <strong>Shakya Ilukwaththage</strong> — a final-year B.Sc. (Hons.) Information Technology student at SLIIT, Colombo. I'm passionate about building full-stack web applications that solve real problems and make a tangible impact.</p>
+    <p>I work across the full stack — crafting responsive UIs in React, building RESTful APIs in Node.js, and exploring AI/ML pipelines in Python. I'm driven by curiosity, motivated by clean code, and excited by the challenge of turning complex ideas into working software.</p>
+    <p>Beyond code, I'm a team player who values clear communication and continuous learning — skills I've actively developed through the Preparation for Professional World module at SLIIT.</p>
+    <p style="color:rgba(255,255,255,0.5);font-size:13px;">📍 Colombo, Sri Lanka &nbsp;·&nbsp; 2026 Graduate &nbsp;·&nbsp; Seeking Internship</p>
+    <div class="social-btns">
+      <a class="social-btn" href="https://www.linkedin.com/in/shakya-ilukwaththage/" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="social-btn" href="https://github.com/kyashark" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a class="social-btn" href="mailto:sknshakya@gmail.com">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+
+  <!-- Skill XP Card -->
+  <div class="card">
+    <span class="label label-sky">Skill Points</span>
+    <div style="margin-top:4px;">
+      <div class="xp-row">
+        <div class="xp-label">React.js / Frontend <span class="xp-pct">90%</span></div>
+        <div class="xp-track"><div class="xp-fill" style="width:90%;background:#7dd3fc;"></div></div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-label">Node.js / Express <span class="xp-pct">85%</span></div>
+        <div class="xp-track"><div class="xp-fill" style="width:85%;background:#6ee7b7;"></div></div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-label">MongoDB / MySQL <span class="xp-pct">80%</span></div>
+        <div class="xp-track"><div class="xp-fill" style="width:80%;background:#f472b6;"></div></div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-label">Python / AI–ML <span class="xp-pct">70%</span></div>
+        <div class="xp-track"><div class="xp-fill" style="width:70%;background:#c084fc;"></div></div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-label">PHP / MVC <span class="xp-pct">78%</span></div>
+        <div class="xp-track"><div class="xp-fill" style="width:78%;background:#fdba74;"></div></div>
+      </div>
+      <div class="xp-row" style="margin-bottom:0">
+        <div class="xp-label">Cloud / AWS <span class="xp-pct">55%</span></div>
+        <div class="xp-track"><div class="xp-fill" style="width:55%;background:#bef264;"></div></div>
+      </div>
+    </div>
+    <div class="skill-tags" style="margin-top:16px;">
+      <span class="skill-tag">JavaScript</span><span class="skill-tag">PHP</span><span class="skill-tag">Java</span>
+      <span class="skill-tag">Python</span><span class="skill-tag">Tailwind</span><span class="skill-tag">Git</span>
+      <span class="skill-tag">Figma</span><span class="skill-tag">TensorFlow</span>
+    </div>
+  </div>
+
+  <!-- CTA card -->
+  <div class="cta-card">
+    <span class="cta-arrow">↗</span>
+    <h3>View My GitHub Projects</h3>
+    <a class="btn-dark" style="background:#111;align-self:flex-start;" href="https://github.com/kyashark" target="_blank">github.com/kyashark</a>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- REFLECTIVE JOURNAL                    -->
+<!-- ══════════════════════════════════════ -->
+<h2 class="section-heading" id="journal">Reflective Journal</h2>
+
+<div class="two-col">
+
+  <!-- Journal 1 -->
+  <div class="card journal-card">
+    <span class="label label-lavender">Week 01–02</span>
+    <h3 style="font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;">Communication &amp; Language Skills</h3>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ WHAT HAPPENED</p>
+      <p class="journal-field-text">We explored professional communication — formal email etiquette, active listening, and adapting language for technical vs. non-technical audiences. The quiz tested our grasp of professional vocabulary and written clarity.</p>
+    </div>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ WHAT I LEARNED</p>
+      <p class="journal-field-text">Effective professionals adapt tone and structure to their audience. Communication is a professional tool just like any programming language — clarity and precision matter.</p>
+    </div>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ HOW I'LL APPLY IT</p>
+      <p class="journal-field-text">I now consciously structure emails clearly, avoid jargon with non-technical stakeholders, and practise active listening in team meetings.</p>
+    </div>
+  </div>
+
+  <!-- Journal 2 -->
+  <div class="card journal-card">
+    <span class="label label-pink">Week 03–04</span>
+    <h3 style="font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;">CV Writing &amp; Personal Branding</h3>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ WHAT HAPPENED</p>
+      <p class="journal-field-text">Sessions focused on crafting a compelling CV and building a consistent personal brand. We studied how recruiters scan CVs and how LinkedIn amplifies professional visibility.</p>
+    </div>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ WHAT I LEARNED</p>
+      <p class="journal-field-text">A CV is not a list of facts — it's a story of growth and value. Every bullet point should communicate impact, not just activity. Quantified achievements stand out.</p>
+    </div>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ HOW I'LL APPLY IT</p>
+      <p class="journal-field-text">I revised my CV with a stronger summary, restructured project descriptions to emphasise outcomes, and keep my GitHub and LinkedIn consistently updated.</p>
+    </div>
+  </div>
+
+  <!-- Journal 3 -->
+  <div class="card journal-card">
+    <span class="label label-sky">Week 05–06</span>
+    <h3 style="font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;">Interview Skills &amp; Professional Presence</h3>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ WHAT HAPPENED</p>
+      <p class="journal-field-text">Workshop on the STAR method, behavioural interview questions, professional attire, and body language. The mock interview assessment challenged me to demonstrate my skills under pressure.</p>
+    </div>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ WHAT I LEARNED</p>
+      <p class="journal-field-text">First impressions are shaped before you speak — attire, posture, and eye contact all communicate professionalism. STAR method structures clear answers under pressure.</p>
+    </div>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ HOW I'LL APPLY IT</p>
+      <p class="journal-field-text">I prepared STAR-based answers for my projects. During the mock interview I focused on measured speech and confident posture rather than rushing when nervous.</p>
+    </div>
+  </div>
+
+  <!-- Journal 4 -->
+  <div class="card journal-card">
+    <span class="label label-mint">Week 07–08</span>
+    <h3 style="font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;">Career Planning &amp; Goal Setting</h3>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ WHAT HAPPENED</p>
+      <p class="journal-field-text">Sessions addressed intentional career planning — mapping skills against industry requirements, identifying gaps, and setting SMART goals using structured career development frameworks.</p>
+    </div>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ WHAT I LEARNED</p>
+      <p class="journal-field-text">Goal setting without a skills gap analysis is wishful thinking. Understanding where you are, where you want to be, and what stands between is the real foundation of professional growth.</p>
+    </div>
+    <div class="journal-field">
+      <p class="journal-field-title">▶ HOW I'LL APPLY IT</p>
+      <p class="journal-field-text">I built a structured Career Development Plan (see below) with short, medium, and long-term goals, specific action steps, and measurable milestones.</p>
+    </div>
+  </div>
+
+  <!-- Journal 5 -->
+  <div class="card journal-card" style="grid-column: 1 / -1;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+      <div>
+        <span class="label label-yellow">Week 09–10</span>
+        <h3 style="font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;margin-bottom:16px;">Workplace Professionalism &amp; Ethics</h3>
+        <div class="journal-field">
+          <p class="journal-field-title">▶ WHAT HAPPENED</p>
+          <p class="journal-field-text">Covered professional ethics, workplace conduct, intellectual property in software, and responsibilities in IT — illustrated by real-world case studies of ethical breaches and their consequences.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;padding-top:56px;">
+        <div class="journal-field">
+          <p class="journal-field-title">▶ WHAT I LEARNED</p>
+          <p class="journal-field-text">Professionalism means integrity and accountability — not just competence. In IT, decisions about data and security carry real human consequences that require deliberate ethical consideration.</p>
+        </div>
+        <div class="journal-field">
+          <p class="journal-field-title">▶ HOW I'LL APPLY IT</p>
+          <p class="journal-field-text">I now handle security in every project deliberately — proper password hashing, input validation, and considering user privacy from the start, not as an afterthought.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CAREER DEVELOPMENT PLAN               -->
+<!-- ══════════════════════════════════════ -->
+<h2 class="section-heading" id="career">Career Development Plan</h2>
+
+<div class="main-grid">
+
+  <!-- Mission + timeline -->
+  <div class="card">
+    <span class="label label-purple">★ Mission</span>
+    <p style="font-size:15px;color:#333;margin-bottom:28px;line-height:1.75;">Become a full-stack software engineer specialising in AI-integrated web applications — building products that are intelligent, performant, and genuinely useful to real people.</p>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot active"></div>
+        <div class="tl-title">Level 1 — Short Term (2025)</div>
+        <div class="tl-sub">Complete B.Sc. at SLIIT · Secure Software Engineering Internship · Earn <span class="hl react">AWS Cloud Practitioner</span> cert · Build an AI/ML + <span class="hl react">React.js</span> integrated project · Contribute to open-source</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">Level 2 — Medium Term (2026–27)</div>
+        <div class="tl-sub">Progress to full-time Software Engineer · Specialise in <span class="hl node">full-stack</span> + <span class="hl ai">AI/ML</span> integration · Lead a project end-to-end · Launch a personal SaaS product · Mentor junior developers</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">Level 3 — Long Term (2028–30)</div>
+        <div class="tl-sub">Senior Engineer or Technical Lead · Master <span class="hl py">cloud architecture</span> & MLOps · Explore global remote / startup opportunities · Build personal brand through writing or speaking</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Skills Gap -->
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <div class="card">
+      <span class="label label-mint">✓ Current Strengths</span>
+      <div class="skill-tags" style="margin-top:0;">
+        <span class="skill-tag">Full-Stack MERN</span>
+        <span class="skill-tag">PHP / MVC</span>
+        <span class="skill-tag">RESTful APIs</span>
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">Python ML</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Git / GitHub</span>
+        <span class="skill-tag">Responsive Design</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="label label-coral">! Skills to Unlock</span>
+      <div class="skill-tags" style="margin-top:0;">
+        <span class="skill-tag">Cloud Architecture</span>
+        <span class="skill-tag">MLOps</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Docker / CI-CD</span>
+        <span class="skill-tag">System Design</span>
+        <span class="skill-tag">TDD / Jest</span>
+        <span class="skill-tag">Leadership</span>
+      </div>
+    </div>
+
+    <div class="card" style="background:#f9fafb;text-align:center;">
+      <p style="font-family:'Press Start 2P',monospace;font-size:9px;margin-bottom:12px;line-height:1.6;">IT4070 PPW</p>
+      <p style="font-size:14px;color:#555;">Preparation for Professional World · SLIIT Faculty of Computing · 2026</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PROJECTS                              -->
+<!-- ══════════════════════════════════════ -->
+<h2 class="section-heading" id="projects">Projects</h2>
+
+<div class="two-col">
+
+  <!-- HelpMate (NEW) -->
+  <div class="card project-card" style="border-color:#4ade80;box-shadow:4px 4px 0 #4ade80;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+      <span class="label label-lime" style="margin-bottom:0;">★ New Project</span>
+    </div>
+    <h3>HelpMate — AI-Powered Academic Companion</h3>
+    <p>An all-in-one AI-powered platform for undergraduate students at Sri Lanka Institute of Information Technology. It integrates intelligent study content generation, fair group work management, a reinforcement learning-based task scheduler, and a peer collaboration and career guidance platform. <br>
+      <b>My Role:</b> Developing the Adaptive Student Scheduling System, integrated into HelpMate as the Study Scheduler component. It uses <span class="project">Proximal Policy Optimization (PPO) reinforcement learning </span>to generate personalized daily study plans by adapting in real time to cognitive fatigue, chronotype, and deadline urgency.</p>
+    <div class="project-stack">
+      <span class="stack-tag">React</span>
+      <span class="stack-tag">Node.js</span>
+      <span class="stack-tag">Python</span>
+      <span class="stack-tag">FastAPI</span>
+       <span class="stack-tag">PPO RL</span>
+       <span class="stack-tag">Stable-Baselines3</span>
+      <span class="stack-tag">Gymnasium env</span>
+      <span class="stack-tag">PostgreSQL</span>
+     
+      <span class="stack-tag">MongoDB</span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a class="btn-dark" href="https://github.com/OsandaLakshitha/HelpMate" target="_blank">View on GitHub ↗</a>
+    </div>
+  </div>
+
+  <!-- Health Optics -->
+  <div class="card project-card">
+    <span class="label label-sky">MERN Stack</span>
+    <h3>Health Optics — Eyewear Stock Management</h3>
+    <p>Full-stack inventory system with complete CRUD operations for managing spectacle stock. Features search &amp; filter by brand, type, and price, plus a PDF report generator for offline stock review by management.</p>
+    <div class="project-stack">
+      <span class="stack-tag">MongoDB</span>
+      <span class="stack-tag">Express</span>
+      <span class="stack-tag">React</span>
+      <span class="stack-tag">Node.js</span>
+    </div>
+    <a class="btn-dark" href="https://github.com/kyashark" target="_blank">View on GitHub ↗</a>
+  </div>
+
+  <!-- Live Life Organic -->
+  <div class="card project-card">
+    <span class="label label-orange">MERN Stack</span>
+    <h3>Live Life Organic — Café Management System</h3>
+    <p>Reservation system with real-time table availability tracking and seating preferences. Eliminated double-bookings by dynamically updating table status and provided a full admin dashboard for reservation oversight.</p>
+    <div class="project-stack">
+      <span class="stack-tag">MongoDB</span>
+      <span class="stack-tag">Express</span>
+      <span class="stack-tag">React</span>
+      <span class="stack-tag">Node.js</span>
+    </div>
+    <a class="btn-dark" href="https://github.com/kyashark" target="_blank">View on GitHub ↗</a>
+  </div>
+
+  <!-- Anime Screen -->
+  <div class="card project-card">
+    <span class="label label-purple">PHP Stack</span>
+    <h3>Anime Screen — Movie Management System</h3>
+    <p>Secure MVC-based system with PHP session authentication and password hashing. Admin dashboard with full CRUD operations, search, and filter functionality. Responsive UI for seamless cross-device experience.</p>
+    <div class="project-stack">
+      <span class="stack-tag">PHP</span>
+      <span class="stack-tag">JavaScript</span>
+      <span class="stack-tag">MySQL</span>
+      <span class="stack-tag">HTML/CSS</span>
+    </div>
+    <a class="btn-dark" href="https://github.com/kyashark" target="_blank">View on GitHub ↗</a>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CURRICULUM VITAE                      -->
+<!-- ══════════════════════════════════════ -->
+<h2 class="section-heading" id="cv">Curriculum Vitae</h2>
+
+<div class="two-col">
+
+  <!-- Profile + Education -->
+  <div class="card">
+    <span class="label label-coral">Profile Summary</span>
+    <p style="font-size:15px;color:#333;line-height:1.75;margin-bottom:24px;">Motivated B.Sc. (Hons.) IT student with hands-on full-stack experience using JavaScript, React.js, and PHP. Actively exploring AI/ML via Python. Fast learner and strong team player, eager to contribute to innovative software projects as a Software Engineering Intern.</p>
+
+    <span class="label label-yellow">Education</span>
+    <div class="cv-row">
+      <div>
+        <div class="cv-role">B.Sc. (Hons.) Information Technology</div>
+        <div class="cv-org">Sri Lanka Institute of Information Technology (SLIIT)</div>
+      </div>
+      <div class="cv-date">2022 – 2026</div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <span class="label label-sky">Contact</span>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;font-size:15px;color:#444;">
+        <span>📧 sknshakya@gmail.com</span>
+        <span>📞 +94 765840955</span>
+        <span>🔗 github.com/kyashark</span>
+        <span>💼 linkedin.com/in/shakya-ilukwaththage</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills + Projects summary -->
+  <div class="card">
+    <span class="label label-purple">Technical Skills</span>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+      <div><span style="font-weight:600;font-size:13px;color:#888;text-transform:uppercase;letter-spacing:0.08em;">Languages</span><div class="skill-tags" style="margin-top:6px;"><span class="skill-tag">JavaScript ES6+</span><span class="skill-tag">PHP</span><span class="skill-tag">Java</span><span class="skill-tag">Python</span></div></div>
+      <div><span style="font-weight:600;font-size:13px;color:#888;text-transform:uppercase;letter-spacing:0.08em;">Frontend</span><div class="skill-tags" style="margin-top:6px;"><span class="skill-tag">React.js</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Tailwind</span><span class="skill-tag">Bootstrap</span></div></div>
+      <div><span style="font-weight:600;font-size:13px;color:#888;text-transform:uppercase;letter-spacing:0.08em;">Backend & DB</span><div class="skill-tags" style="margin-top:6px;"><span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">MongoDB</span><span class="skill-tag">MySQL</span></div></div>
+      <div><span style="font-weight:600;font-size:13px;color:#888;text-transform:uppercase;letter-spacing:0.08em;">AI / ML</span><div class="skill-tags" style="margin-top:6px;"><span class="skill-tag">pandas</span><span class="skill-tag">scikit-learn</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Jupyter</span></div></div>
+      <div><span style="font-weight:600;font-size:13px;color:#888;text-transform:uppercase;letter-spacing:0.08em;">Tools</span><div class="skill-tags" style="margin-top:6px;"><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">Postman</span><span class="skill-tag">Figma</span><span class="skill-tag">AWS</span></div></div>
+    </div>
+
+    <span class="label label-mint">Languages</span>
+    <div class="skill-tags" style="margin-top:0;">
+      <span class="skill-tag">English — Professional</span>
+      <span class="skill-tag">Sinhala — Native</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CERTIFICATE                            -->
+<!-- ══════════════════════════════════════ -->
+<h2 class="section-heading" id="cert">Certificate &amp; Skill Evidence</h2>
+
+<div style="margin:0 48px 40px;">
+  <div class="card cert-card">
+    <div class="cert-badge">🏅</div>
+    <div class="cert-info">
+      <span class="label label-lime">freeCodeCamp · Responsive Web Design</span>
+      <h3>Responsive Web Design Certification</h3>
+      <p>I completed the freeCodeCamp Responsive Web Design certification to deepen my foundational understanding of HTML and CSS in a structured, project-based curriculum. The course covered semantic HTML5, CSS Flexbox and Grid layout, responsive design principles, and accessibility best practices.</p>
+      <p>Completing this course helped me build five real projects — from a tribute page to a product landing page — that demonstrated my ability to create visually consistent, mobile-first web interfaces. This reinforced the frontend skills I apply in my MERN stack projects.</p>
+      <p>This certificate reflects my commitment to continuous learning beyond the university curriculum — validating core skills that underpin everything I build on the frontend.</p>
+      <div class="cert-meta" style="margin-bottom:16px;">
+        <div class="cert-meta-item"><strong>Platform:</strong> freeCodeCamp</div>
+        <div class="cert-meta-item"><strong>Skill Type:</strong> Technical — Frontend</div>
+        <div class="cert-meta-item"><strong>Year:</strong> 2024–2025</div>
+      </div>
+      <a class="btn-dark" href="https://www.freecodecamp.org/certification/fccab88e814-5c36-4442-9f97-dfa96d15ef86/responsive-web-design" target="_blank">View Certificate ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-name">Shakya Ilukwaththage</div>
+    <div class="footer-sub">IT4070 — Preparation for Professional World · SLIIT 2026</div>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:sknshakya@gmail.com">Email</a>
+    <a href="https://github.com/kyashark" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/shakya-ilukwaththage/" target="_blank">LinkedIn</a>
+    <a href="tel:+94765840955">+94 765840955</a>
+  </div>
+</footer>
+
+</body>
+</html>
